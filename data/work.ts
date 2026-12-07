@@ -213,16 +213,16 @@ export const groups: Group[] = [
     key: "papers",
     title: "Policy and quant",
     blurb:
-      "Two working papers on SSRN, a state innovation pipeline, and two quantitative studies. Each states its design up front and reports the result whether or not it supports the hypothesis.",
+      "A state innovation pipeline, two working papers on SSRN, and two quantitative studies. Each states its design up front and reports the result whether or not it supports the hypothesis.",
     slugs: [
+      "maha-navonmesh-tgc-2026",
       "regulating-retail-options-boom",
       "awareness-without-uptake",
-      "maha-navonmesh-tgc-2026",
       "enso-macro-risk-desk",
       "signals-before-storms",
     ],
     finding:
-      "Index-options notional turnover fell 37–43% below its counterfactual path, premium turnover fell far less, and the smallest retail traders exited hardest.",
+      "Maharashtra earmarks about ₹2,920 Cr a year for innovation, 234 times the ₹12.5 Cr cap on today's Startup Week pilot orders.",
   },
   {
     key: "earlier",

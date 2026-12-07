@@ -67,7 +67,7 @@ export default async function ProjectPage({
     ...(answer ? { abstract: answer } : {}),
     about: domain.label,
     keywords: project.stack.join(", "),
-    author: { "@type": "Person", name: site.name, url: site.url },
+    author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: site.url },
     inLanguage: "en",
     url,
     ...(project.live

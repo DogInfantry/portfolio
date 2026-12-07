@@ -40,6 +40,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Pricing strategy and price pack architecture", proof: [BRIT] },
       { name: "Hypothesis-driven problem solving", proof: [WIDEBODY, PB, SIGNALS] },
       { name: "Regulatory impact analysis", proof: [PB, OPTIONS] },
+      { name: "Public policy and programme design", proof: [MAHA, OPTIONS] },
     ],
   },
   {

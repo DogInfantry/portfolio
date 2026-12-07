@@ -26,7 +26,8 @@ Site: https://portfolio-five-rouge-90.vercel.app
   go-to-market strategy (IndusInd Protect); pricing strategy and price pack
   architecture (Britannia pricing round); hypothesis-driven problem solving (India's Wide-Body
   Window, PB Fintech commission caps, Signals Before Storms); regulatory
-  impact analysis (PB Fintech commission caps, retail options paper).
+  impact analysis (PB Fintech commission caps, retail options paper); public
+  policy and programme design (Maha Navonmesh, retail options paper).
 - Finance and valuation: financial modelling (Cipla diagnostics case, Bharti
   Airtel); DCF and reverse DCF valuation (Bharti Airtel, Sellside Research
   Engine); comparable company analysis (NephroPlus, Bharti Airtel); scenario
@@ -169,6 +170,18 @@ open first.
 
 ## Policy and quant
 
+- [Maha Navonmesh: Wiring Maharashtra's Innovation Money](https://portfolio-five-rouge-90.vercel.app/research/maha-navonmesh-tgc-2026):
+  53-page independent entry to The Governance Challenge 2026 (an 18-page deck
+  and a 34-page evidence annexure), 21 November 2026. Maharashtra earmarks about
+  Rs 2,920 Cr a year for innovation, 234 times the Rs 12.5 Cr cap on today's
+  Startup Week pilot orders. Proposes one pipeline with six levers at Rs 1,125
+  Cr a year, 52% of the 0.5% earmark, with no new agency or tax, yielding 207
+  scale orders from 690 field pilots by 1 May 2035. The annexure adds a legal
+  route for Pilot to Purchase, staffing for about 335 live contracts, returns
+  kept in four separate ledgers and a fact check log. Model inputs are labelled
+  assumptions. Not commissioned, reviewed or endorsed by Samagra or the
+  Government of Maharashtra.
+
 - [Regulating the Retail Options Boom](https://portfolio-five-rouge-90.vercel.app/research/regulating-retail-options-boom):
   SSRN working paper (July 2026), with Shreshtha Rawat. Difference-in-differences
   evaluation of SEBI's 2024-25 equity index derivatives reforms using untargeted
@@ -190,18 +203,6 @@ open first.
   known than PDS. Among households receiving nothing, procedural complexity
   (69.2%) and administrative distance (57.7%) outranked lack of information
   (30.8%). SSRN: https://papers.ssrn.com/abstract=7239538
-
-- [Maha Navonmesh: Wiring Maharashtra's Innovation Money](https://portfolio-five-rouge-90.vercel.app/research/maha-navonmesh-tgc-2026):
-  53-page independent entry to The Governance Challenge 2026 (an 18-page deck
-  and a 34-page evidence annexure), 21 November 2026. Maharashtra earmarks about
-  Rs 2,920 Cr a year for innovation, 234 times the Rs 12.5 Cr cap on today's
-  Startup Week pilot orders. Proposes one pipeline with six levers at Rs 1,125
-  Cr a year, 52% of the 0.5% earmark, with no new agency or tax, yielding 207
-  scale orders from 690 field pilots by 1 May 2035. The annexure adds a legal
-  route for Pilot to Purchase, staffing for about 335 live contracts, returns
-  kept in four separate ledgers and a fact check log. Model inputs are labelled
-  assumptions. Not commissioned, reviewed or endorsed by Samagra or the
-  Government of Maharashtra.
 
 - [ENSO Macro Risk Desk](https://portfolio-five-rouge-90.vercel.app/projects/enso-macro-risk-desk):
   Commodity risk desk built on the El Nino-Southern Oscillation, with Granger and

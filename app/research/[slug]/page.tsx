@@ -6,7 +6,7 @@ import { asset } from "@/data/asset";
 import { getResearchDoc, research } from "@/data/research";
 import { getDomain, domainVar } from "@/data/domains";
 import { site } from "@/data/site";
-import { answerFor } from "@/data/work";
+import { answerFor, firstSentence } from "@/data/work";
 import AtAGlance from "@/components/AtAGlance";
 import Figure from "@/components/Figure";
 import JsonLd from "@/components/JsonLd";
@@ -26,7 +26,8 @@ export async function generateMetadata({
   if (!doc) return {};
   const description = doc.publication
     ? doc.publication.abstract.slice(0, 300)
-    : doc.summary;
+    : // search snippets cut near 160 characters; the first sentence is the answer
+      firstSentence(doc.summary);
   return {
     title: doc.title,
     description,
@@ -69,7 +70,9 @@ export default async function ResearchDocPage({
         author: pub.authors.map((a) => ({
           "@type": "Person",
           name: a,
-          ...(a === site.name ? { identifier: site.orcid } : {}),
+          ...(a === site.name
+            ? { "@id": `${site.url}/#person`, identifier: site.orcid }
+            : {}),
         })),
         datePublished: pub.date,
         publisher: { "@type": "Organization", name: pub.venue },
@@ -89,7 +92,12 @@ export default async function ResearchDocPage({
         headline: `${doc.title}: ${doc.subtitle}`,
         name: doc.title,
         abstract: doc.summary,
-        author: { "@type": "Person", name: site.name, url: site.url },
+        author: {
+          "@type": "Person",
+          "@id": `${site.url}/#person`,
+          name: site.name,
+          url: site.url,
+        },
         inLanguage: "en",
         url,
         associatedMedia: {
