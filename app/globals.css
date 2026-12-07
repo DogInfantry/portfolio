@@ -446,3 +446,10 @@ a.vh:focus {
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+/* Form filter on the home lane tabs (components/LaneTabs.tsx). */
+[data-form="app"] [data-type]:not([data-type="app"]),
+[data-form="doc"] [data-type="app"],
+[data-form="doc"] [data-type="code"] {
+  display: none;
+}

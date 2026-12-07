@@ -5,6 +5,7 @@ import { headlineSkills, skillGroups, tools } from "@/data/skills";
 import JsonLd from "@/components/JsonLd";
 import WorkCard from "@/components/WorkCard";
 import CopyEmail from "@/components/CopyEmail";
+import LaneTabs from "@/components/LaneTabs";
 
 /**
  * Home is three lanes, each a grid of full cards.
@@ -20,40 +21,17 @@ const lanes = all.filter((g) => !g.compact);
 const earlier = all.find((g) => g.compact);
 
 /**
- * Column spans that close every row of a lane grid.
- *
- * The lead takes a full row. The rest run in rows of three on lg and two on
- * md, and the last card stretches to fill its row, so a lane never ends on an
- * empty cell. A stretched card switches to an image-left layout through its
- * own container query.
+ * Column spans for a lane panel: the lead takes the full row, the rest run two
+ * a row, and an odd last card stretches so a panel never ends on an empty cell.
+ * A stretched card turns image-left through its own container query.
  */
-const MD = { 1: "", 2: "md:col-span-2" } as const;
-const LG = { 1: "lg:col-span-1", 2: "lg:col-span-2", 3: "lg:col-span-3" } as const;
 function span(i: number, n: number) {
-  if (i === 0) return "md:col-span-2 lg:col-span-3";
-  if (i !== n - 1) return "";
-  const md = (n - 1) % 2 === 1 ? 2 : 1;
-  const tail = (n - 1) % 3;
-  const lg = tail === 0 ? 1 : ((4 - tail) as 2 | 3);
-  return `${MD[md]} ${md === 2 || lg > 1 ? LG[lg] : ""}`;
+  if (i === 0) return "md:col-span-2";
+  return i === n - 1 && (n - 1) % 2 === 1 ? "md:col-span-2" : "";
 }
 
 /** lane numeral: 01, 02, 03 */
 const num = (i: number) => String(i + 1).padStart(2, "0");
-
-/** "3 interactive analyses · 3 reports", counted from the lane's own items */
-function formats(items: { typeLabel: string }[]) {
-  const counts = new Map<string, number>();
-  for (const { typeLabel } of items)
-    counts.set(typeLabel, (counts.get(typeLabel) ?? 0) + 1);
-  return [...counts]
-    .map(([label, n]) => {
-      const l = label.toLowerCase();
-      const plural = l.endsWith("analysis") ? l.replace(/analysis$/, "analyses") : `${l}s`;
-      return `${n} ${n === 1 ? l : plural}`;
-    })
-    .join(" · ");
-}
 
 /** short name for the lane's piece list: the part of the title before a colon */
 const short = (title: string) => title.split(":")[0];
@@ -239,95 +217,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* #work and #projects are kept on the first lane so older links and
-          bookmarks still land on the work. Spans do not inherit the section's
-          scroll margin, so they carry their own. */}
-      {lanes.map((g, i) => (
-        <section
-          key={g.key}
-          id={g.key}
-          className="scroll-mt-24 border-t-2 border-foreground pb-12 pt-8 sm:pb-16 sm:pt-10"
-        >
-          {i === 0 && (
-            <>
-              <span id="work" className="vh scroll-mt-24" />
-              <span id="projects" className="vh scroll-mt-24" />
-            </>
+      {/* The lanes as tabs, one on screen at a time. #work and #projects stay
+          on this section so older links and bookmarks still land on the work. */}
+      <section
+        id="work"
+        className="scroll-mt-24 border-t-2 border-foreground pb-12 pt-8 sm:pb-16 sm:pt-10"
+      >
+        <span id="projects" className="vh scroll-mt-24" />
+        <LaneTabs
+          lanes={lanes.map((g) => ({ key: g.key, title: g.title, count: g.items.length }))}
+          laneOf={Object.fromEntries(
+            lanes.flatMap((g) => g.items.map((item) => [item.slug, g.key]))
           )}
-          {/* Chapter opener: numeral and title on the left, what the lane
-              covers and what is in it on the right. */}
-          <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-            <div>
-              <span
-                aria-hidden="true"
-                className="tnum block font-serif text-5xl font-light leading-none text-accent"
-              >
-                {num(i)}
-              </span>
-              <h2 className="mt-4 max-w-md font-serif text-chapter">{g.title}</h2>
+          panels={lanes.map((g, i) => (
+            <div key={g.key} className="grid gap-5 md:grid-cols-2">
+              {g.items.map((item, j) => (
+                <div
+                  key={item.slug}
+                  id={item.slug}
+                  data-type={item.type}
+                  className={`scroll-mt-28 ${span(j, g.items.length)}`}
+                >
+                  <WorkCard
+                    item={item}
+                    lead={j === 0}
+                    finding={j === 0 ? g.finding : undefined}
+                    eager={i === 0 && j === 0}
+                  />
+                </div>
+              ))}
             </div>
-            <div className="lg:pt-2">
-              <p className="text-lg leading-relaxed">{g.blurb}</p>
-              <div className="mt-6 border-t border-line pt-4">
-                <p className="sc text-muted-2">
-                  Inside <span className="tnum ml-2 text-muted">{formats(g.items)}</span>
-                </p>
-                <p className="mt-2 leading-relaxed">
-                  {g.items.map((item, j) => (
-                    <span key={item.slug}>
-                      {j > 0 && <span aria-hidden="true" className="text-muted-2"> · </span>}
-                      <a href={`#${item.slug}`} className="lk text-accent">
-                        {short(item.title)}
-                      </a>
-                    </span>
-                  ))}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Running head. Sticky inside its own section, so it rides under the
-              nav only while this lane is on screen and the next lane's head
-              takes over. CSS only, nothing animates. */}
-          <div className="sticky top-14 z-40 -mx-5 mt-10 border-y border-line bg-background/90 px-5 backdrop-blur">
-            <div className="sc tnum flex h-10 items-center justify-between gap-4">
-              <span>
-                <span className="text-accent">{num(i)}</span>
-                <span className="ml-2">{g.title.split(" and ")[0]}</span>
-                <span className="ml-2 hidden text-muted-2 sm:inline">
-                  · {g.items.length} pieces
-                </span>
-              </span>
-              <span className="hidden gap-5 text-muted md:flex">
-                {lanes.map((o, k) =>
-                  k === i ? null : (
-                    <a key={o.key} href={`#${o.key}`} className="transition-colors hover:text-accent">
-                      {num(k)} {o.title.split(" and ")[0]} {k > i ? "↓" : "↑"}
-                    </a>
-                  )
-                )}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((item, j) => (
-              <div
-                key={item.slug}
-                id={item.slug}
-                className={`scroll-mt-28 ${span(j, g.items.length)}`}
-              >
-                <WorkCard
-                  item={item}
-                  lead={j === 0}
-                  finding={j === 0 ? g.finding : undefined}
-                  eager={i === 0 && j === 0}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+          ))}
+        />
+      </section>
 
       {earlier && (
         <p
