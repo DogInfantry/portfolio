@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { groupItems, work } from "@/data/work";
-import { headlineSkills, skillGroups, tools } from "@/data/skills";
+import { skillGroups, tools } from "@/data/skills";
 import JsonLd from "@/components/JsonLd";
 import WorkCard from "@/components/WorkCard";
 import CopyEmail from "@/components/CopyEmail";
@@ -65,16 +65,6 @@ const quickFacts: { k: string; v: string; href?: string }[] = [
   { k: "LinkedIn", v: "Anklesh Rawat", href: site.linkedin },
 ];
 
-/** one plain line per lane for "What I make" in About */
-const makes: Record<string, string> = {
-  strategy:
-    "Decision decks and interactive analyses on market entry, value chains and new business lines.",
-  research:
-    "Equity initiations with a rating, a target and a valuation, plus a monthly markets note.",
-  papers:
-    "Policy evaluations and backtests that state the design first and report the result either way.",
-};
-
 type Ref = { href: string; label: string };
 function Refs({ refs }: { refs: Ref[] }) {
   return (
@@ -109,8 +99,7 @@ export default function Home() {
       />
       {/* Hero.
           Name, then what the work is and what role it is for, then the two
-          things a reader does next: look at the work or get in touch. The
-          keyword line is the short form of the skills in About.
+          things a reader does next: look at the work or get in touch.
 
           The entry animation is CSS. Nothing here sets opacity to 0 outside a
           keyframe, so a failed or slow bundle cannot leave the page blank. */}
@@ -168,12 +157,6 @@ export default function Home() {
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p
-          className="enter sc mt-8 max-w-xl leading-loose text-muted-2"
-          style={{ "--i": 4 } as React.CSSProperties}
-        >
-          {headlineSkills.join(" · ")}
-        </p>
         </div>
 
         {/* Contents: one row per lane with the pieces in it, so a reader sees
@@ -311,31 +294,6 @@ export default function Home() {
             ))}
           </dl>
         </div>
-
-        <h3 className="mt-16 font-serif text-2xl tracking-tight">What I make</h3>
-        <ol className="mt-4 border-t border-line-strong">
-          {lanes.map((g, i) => (
-            <li key={g.key} className="border-b border-line">
-              <a
-                href={`#${g.key}`}
-                className="group grid grid-cols-[3rem_1fr] gap-x-4 py-5 sm:grid-cols-[3rem_16rem_1fr_auto] sm:items-baseline"
-              >
-                <span className="tnum font-serif text-3xl font-light leading-none text-accent">
-                  {num(i)}
-                </span>
-                <span className="font-serif text-xl leading-snug tracking-tight transition-colors group-hover:text-accent">
-                  {g.title}
-                </span>
-                <span className="col-start-2 mt-1 leading-relaxed text-muted sm:col-start-auto sm:mt-0">
-                  {makes[g.key]}
-                </span>
-                <span className="sc tnum col-start-2 mt-2 text-muted-2 sm:col-start-auto sm:mt-0">
-                  {g.items.length} pieces <span aria-hidden="true">↓</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
 
         <h3 className="mt-16 font-serif text-2xl tracking-tight">Skills</h3>
         <div className="mt-4 grid gap-x-10 gap-y-8 border-t border-line-strong pt-6 md:grid-cols-3">
