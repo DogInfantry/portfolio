@@ -159,36 +159,43 @@ export default function Home() {
         </div>
         </div>
 
-        {/* Contents: one row per lane with the pieces in it, so a reader sees
-            the whole portfolio and picks a lane before scrolling. */}
+        {/* Index box: a doorway into the three Proof of work tabs, set in
+            the navigation style (sans, small numerals) so it does not read as
+            a second hero. Each row opens its tab through the hash handler in
+            LaneTabs. */}
         <nav
-          aria-label="Contents"
-          className="enter lg:border-l lg:border-line-strong lg:pl-10"
+          aria-label="Proof of work index"
+          className="enter self-start overflow-hidden rounded-sm border border-line-strong bg-card"
           style={{ "--i": 5 } as React.CSSProperties}
         >
-          <p className="sc border-b border-line-strong pb-3 text-muted">
-            Contents
-          </p>
-          <ol>
+          <a
+            href="#work"
+            className="sc flex items-center justify-between gap-4 bg-foreground px-5 py-3 text-background"
+          >
+            <span>Proof of work · {lanes.length} lanes</span>
+            <span className="opacity-70">
+              <span className="hidden sm:inline">Jump to a lane </span>
+              <span aria-hidden="true">↓</span>
+            </span>
+          </a>
+          <ol className="divide-y divide-line">
             {lanes.map((g, i) => (
-              <li key={g.key} className="border-b border-line">
+              <li key={g.key}>
                 <a
                   href={`#${g.key}`}
-                  className="group grid grid-cols-[3.25rem_1fr] gap-x-3 py-5"
+                  className="group grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-4 transition-colors hover:bg-sunken"
                 >
-                  <span className="tnum font-serif text-4xl font-light leading-none text-accent">
-                    {num(i)}
-                  </span>
+                  <span className="sc tnum pt-0.5 text-accent">{num(i)}</span>
                   <span>
                     <span className="flex items-baseline justify-between gap-3">
-                      <span className="font-serif text-xl leading-snug tracking-tight transition-colors group-hover:text-accent">
+                      <span className="font-semibold tracking-tight transition-colors group-hover:text-accent">
                         {g.title}
                       </span>
                       <span className="sc tnum shrink-0 text-muted-2">
-                        {g.items.length} pieces <span aria-hidden="true">↓</span>
+                        {g.items.length} pieces <span aria-hidden="true">→</span>
                       </span>
                     </span>
-                    <span className="mt-1.5 block text-sm leading-relaxed text-muted">
+                    <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">
                       {g.items.map((item) => short(item.title)).join(", ")}
                     </span>
                   </span>
