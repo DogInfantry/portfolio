@@ -92,7 +92,7 @@ export default function LaneTabs({
       <div
         role="tablist"
         aria-label="Lanes"
-        className="mt-6 grid grid-cols-3 gap-2 md:gap-3"
+        className="mt-6 grid grid-cols-3 gap-2 border-b border-line pb-3 md:gap-3"
       >
         {lanes.map((l, i) => {
           const on = l.key === active;
@@ -110,10 +110,10 @@ export default function LaneTabs({
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(l.key)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`flex flex-col gap-3 rounded-sm border p-3 text-left md:p-5 transition-colors ${
+              className={`flex flex-col gap-3 rounded-sm border border-b-[3px] p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-px md:p-5 ${
                 on
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-line-strong bg-card hover:border-accent"
+                  ? "border-foreground border-b-accent bg-foreground text-background"
+                  : "cursor-pointer border-line-strong bg-card shadow-sm hover:border-accent"
               }`}
             >
               <span className="sc tnum flex items-center justify-between gap-2">
@@ -128,9 +128,14 @@ export default function LaneTabs({
                   {l.count}<span className="hidden md:inline"> pieces</span>
                 </span>
               </span>
-              <span className="flex items-center justify-between gap-2 text-sm font-semibold leading-snug tracking-tight md:text-lg">
+              <span className="flex items-end justify-between gap-2 text-sm font-semibold leading-snug tracking-tight md:text-lg">
                 {l.title}
-                <span aria-hidden="true" className="hidden md:inline">→</span>
+                <span
+                  aria-hidden="true"
+                  className={`shrink-0 ${on ? "text-accent" : "text-muted"}`}
+                >
+                  {on ? "↓" : "→"}
+                </span>
               </span>
             </button>
           );
