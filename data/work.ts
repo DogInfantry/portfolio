@@ -180,17 +180,14 @@ export type Group = {
 export const groups: Group[] = [
   {
     key: "strategy",
-    title: "Strategy cases",
+    title: "Strategy and operations",
     blurb:
-      "Business and public-sector decisions worked from public data: where to deploy a fleet, how a drug maker resets its US network before a tariff, what an insurance commission cap leaves of a distributor, which biscuit packs take price and which take grams, who earns the value in UPI, how much announced data centre capacity exists, and whether a new business line pays back.",
+      "Company decisions worked from public data: where to deploy a fleet, how a drug maker resets its US network before a tariff, what an insurance commission cap leaves of a distributor, which biscuit packs take price and which take grams, and whether a new diagnostics business pays back.",
     slugs: [
       "india-widebody-window",
       "sun-pharma-network-review",
       "pb-fintech-commission-caps",
       "britannia-price-pack-architecture",
-      "maha-navonmesh-tgc-2026",
-      "india-fs-pulse",
-      "datacentre-capacity-audit",
       "cipla-point-of-care-diagnostics",
     ],
     finding:
@@ -198,11 +195,13 @@ export const groups: Group[] = [
   },
   {
     key: "research",
-    title: "Investment research",
+    title: "Equity and macro",
     blurb:
-      "Two equity initiations, each with a rating, a target and the test that would change it, a sample monthly markets note, and a DCF and reverse DCF valuation tool.",
+      "Two equity initiations, each with a rating, a target and the test that would change it, an audit of how much announced data centre capacity exists, who earns the value in UPI, a sample monthly markets note, and a DCF and reverse DCF valuation tool.",
     slugs: [
       "bharti-airtel-initiation",
+      "datacentre-capacity-audit",
+      "india-fs-pulse",
       "nephroplus-initiation",
       "india-markets-monthly-oct-2026",
       "sellside-research-engine",
@@ -212,12 +211,13 @@ export const groups: Group[] = [
   },
   {
     key: "papers",
-    title: "Working papers and quant studies",
+    title: "Policy and quant",
     blurb:
-      "Two working papers on SSRN and two quantitative studies. Each states its design up front and reports the result whether or not it supports the hypothesis.",
+      "Two working papers on SSRN, a state innovation pipeline, and two quantitative studies. Each states its design up front and reports the result whether or not it supports the hypothesis.",
     slugs: [
       "regulating-retail-options-boom",
       "awareness-without-uptake",
+      "maha-navonmesh-tgc-2026",
       "enso-macro-risk-desk",
       "signals-before-storms",
     ],

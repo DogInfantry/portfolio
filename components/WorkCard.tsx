@@ -161,9 +161,9 @@ export default function WorkCard({
           )}
 
           {lead && item.metrics.length > 1 ? (
-            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
-              {item.metrics.slice(0, 2).map((m) => (
-                <div key={m.label}>
+            <dl className="mt-6 grid grid-cols-2 border-y border-line py-4">
+              {item.metrics.slice(0, 2).map((m, k) => (
+                <div key={m.label} className={k ? "border-l border-line pl-5" : "pr-5"}>
                   <dd className="tnum text-2xl font-semibold leading-none tracking-tight text-foreground">
                     {m.value}
                   </dd>

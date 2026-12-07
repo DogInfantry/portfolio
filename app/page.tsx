@@ -4,6 +4,7 @@ import { groupItems, work } from "@/data/work";
 import { headlineSkills, skillGroups, tools } from "@/data/skills";
 import JsonLd from "@/components/JsonLd";
 import WorkCard from "@/components/WorkCard";
+import CopyEmail from "@/components/CopyEmail";
 
 /**
  * Home is three lanes, each a grid of full cards.
@@ -179,9 +180,7 @@ export default function Home() {
           >
             See the work <span aria-hidden="true">↓</span>
           </a>
-          <a href={`mailto:${site.email}`} className={button}>
-            Email
-          </a>
+          <CopyEmail email={site.email} className={button} />
           <a
             href={site.linkedin}
             target="_blank"
@@ -199,8 +198,8 @@ export default function Home() {
         </p>
         </div>
 
-        {/* Contents: one row per lane, with the finding its lead piece
-            reached, so a reader can pick a lane before scrolling. */}
+        {/* Contents: one row per lane with the pieces in it, so a reader sees
+            the whole portfolio and picks a lane before scrolling. */}
         <nav
           aria-label="Contents"
           className="enter lg:border-l lg:border-line-strong lg:pl-10"
@@ -225,14 +224,12 @@ export default function Home() {
                         {g.title}
                       </span>
                       <span className="sc tnum shrink-0 text-muted-2">
-                        {g.items.length} <span aria-hidden="true">↓</span>
+                        {g.items.length} pieces <span aria-hidden="true">↓</span>
                       </span>
                     </span>
-                    {g.finding && (
-                      <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-muted">
-                        {g.finding}
-                      </span>
-                    )}
+                    <span className="mt-1.5 block text-sm leading-relaxed text-muted">
+                      {g.items.map((item) => short(item.title)).join(", ")}
+                    </span>
                   </span>
                 </a>
               </li>
@@ -453,12 +450,10 @@ export default function Home() {
             Open to roles in strategy, consulting and investment research.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
+            <CopyEmail
+              email={site.email}
               className="rounded-sm bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-opacity hover:opacity-90"
-            >
-              {site.email}
-            </a>
+            />
             {[
               { href: site.linkedin, label: "LinkedIn" },
               { href: site.ssrn, label: "SSRN" },

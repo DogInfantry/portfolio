@@ -1,8 +1,8 @@
 # Anklesh Rawat
 
 > Strategy and investment research. MBA, IIM Bodh Gaya. The work is in three
-> groups: strategy cases, investment research, and working papers with
-> quantitative studies. Each piece is published as something openly
+> groups: strategy and operations, equity and macro, and policy and
+> quant. Each piece is published as something openly
 > inspectable: an interactive analysis, a report, or a working paper.
 > Contact: anklesh.r@merinth.in
 
@@ -42,11 +42,11 @@ Everything below is also browsable as one filterable index at
 https://portfolio-five-rouge-90.vercel.app/work, narrowable by subject
 (?domain=credit, equities, macro, product, quant, sustainable, climate,
 market-structure, policy). The index follows the same order as this file:
-strategy cases, investment research, working papers and quant studies, then
+strategy and operations, equity and macro, policy and quant, then
 earlier work. The first item in each of the first three groups is the one to
 open first.
 
-## Strategy cases
+## Strategy and operations
 
 - [India's Wide-Body Window](https://portfolio-five-rouge-90.vercel.app/projects/india-widebody-window):
   Commercial aviation market-entry case. Where 60 A350-900s on firm order and 40
@@ -100,26 +100,24 @@ open first.
   assumptions with a 10,000 draw Monte Carlo. Not prepared for or endorsed by
   Britannia, Parle or ITC.
 
-- [Maha Navonmesh: Wiring Maharashtra's Innovation Money](https://portfolio-five-rouge-90.vercel.app/research/maha-navonmesh-tgc-2026):
-  53-page independent entry to The Governance Challenge 2026 (an 18-page deck
-  and a 34-page evidence annexure), 21 November 2026. Maharashtra earmarks about
-  Rs 2,920 Cr a year for innovation, 234 times the Rs 12.5 Cr cap on today's
-  Startup Week pilot orders. Proposes one pipeline with six levers at Rs 1,125
-  Cr a year, 52% of the 0.5% earmark, with no new agency or tax, yielding 207
-  scale orders from 690 field pilots by 1 May 2035. The annexure adds a legal
-  route for Pilot to Purchase, staffing for about 335 live contracts, returns
-  kept in four separate ledgers and a fact check log. Model inputs are labelled
-  assumptions. Not commissioned, reviewed or endorsed by Samagra or the
-  Government of Maharashtra.
+- [Cipla: A Point of Care Diagnostics Business](https://portfolio-five-rouge-90.vercel.app/research/cipla-point-of-care-diagnostics):
+  Cipla Ascend Season 2, Round 1 submission. Base case of Rs 615 Cr FY32 revenue
+  at a 19% EBITDA margin, breakeven in FY30, on Rs 954 Cr of capital, 10% of net
+  cash, starting with a 50 clinic pilot. Scores and model inputs are labelled
+  assumptions.
 
-- [India FS Pulse](https://portfolio-five-rouge-90.vercel.app/projects/india-fs-pulse):
-  Who captures the value in India's UPI when the busiest half of the network is
-  priced at zero. In 2026 Q2 merchant payments were 63.9% of transactions but
-  23.0% of value and earned Rs 0 under zero-MDR, where 30bps would have been
-  Rs 3,144 crore a quarter. PhonePe (45.9%) and Google Pay (32.3%) both sit above
-  the 30% NPCI cap. Private against public bank margin gap of 114 bps. Seven
-  public sources, refreshed monthly by CI, every figure traced to a committed
-  dataset.
+## Equity and macro
+
+- [Bharti Airtel: Initiation of Coverage](https://portfolio-five-rouge-90.vercel.app/research/bharti-airtel-initiation):
+  15-page equity initiation, 8 Oct 2026. HOLD, 12-month target Rs 1,946, 6.2%
+  above the 7 Oct close of Rs 1,833. Valued part by part (India mobile, Airtel
+  Africa, Indus Towers, Bharti Hexacom); the DCF by part is Rs 1,338 and the
+  price needs India ARPU to grow 9.5% a year to FY31 against 5.7% forecast.
+  Three dated outcomes weighted 30/43/27 (bear Rs 1,709, base Rs 1,947, bull
+  Rs 2,209), with the Jio price band rule printed in advance. Street consensus
+  is a Buy at Rs 2,317. In the style of the CFA Institute Research Challenge;
+  not an entry, not investment advice.
+  PDF: https://portfolio-five-rouge-90.vercel.app/research/bharti-airtel-initiation.pdf
 
 - [Ground Truth](https://portfolio-five-rouge-90.vercel.app/projects/datacentre-capacity-audit):
   Forensic read of India's data centre buildout, announced against delivered.
@@ -137,24 +135,14 @@ open first.
   Live: https://datacenter-capacity-audit.vercel.app/
   Code: https://github.com/DogInfantry/datacentre-announced-vs-delivered
 
-- [Cipla: A Point of Care Diagnostics Business](https://portfolio-five-rouge-90.vercel.app/research/cipla-point-of-care-diagnostics):
-  Cipla Ascend Season 2, Round 1 submission. Base case of Rs 615 Cr FY32 revenue
-  at a 19% EBITDA margin, breakeven in FY30, on Rs 954 Cr of capital, 10% of net
-  cash, starting with a 50 clinic pilot. Scores and model inputs are labelled
-  assumptions.
-
-## Investment research
-
-- [Bharti Airtel: Initiation of Coverage](https://portfolio-five-rouge-90.vercel.app/research/bharti-airtel-initiation):
-  15-page equity initiation, 8 Oct 2026. HOLD, 12-month target Rs 1,946, 6.2%
-  above the 7 Oct close of Rs 1,833. Valued part by part (India mobile, Airtel
-  Africa, Indus Towers, Bharti Hexacom); the DCF by part is Rs 1,338 and the
-  price needs India ARPU to grow 9.5% a year to FY31 against 5.7% forecast.
-  Three dated outcomes weighted 30/43/27 (bear Rs 1,709, base Rs 1,947, bull
-  Rs 2,209), with the Jio price band rule printed in advance. Street consensus
-  is a Buy at Rs 2,317. In the style of the CFA Institute Research Challenge;
-  not an entry, not investment advice.
-  PDF: https://portfolio-five-rouge-90.vercel.app/research/bharti-airtel-initiation.pdf
+- [India FS Pulse](https://portfolio-five-rouge-90.vercel.app/projects/india-fs-pulse):
+  Who captures the value in India's UPI when the busiest half of the network is
+  priced at zero. In 2026 Q2 merchant payments were 63.9% of transactions but
+  23.0% of value and earned Rs 0 under zero-MDR, where 30bps would have been
+  Rs 3,144 crore a quarter. PhonePe (45.9%) and Google Pay (32.3%) both sit above
+  the 30% NPCI cap. Private against public bank margin gap of 114 bps. Seven
+  public sources, refreshed monthly by CI, every figure traced to a committed
+  dataset.
 
 - [NephroPlus: Initiation of Coverage](https://portfolio-five-rouge-90.vercel.app/research/nephroplus-initiation):
   15-page equity initiation on India's largest dialysis chain, 5 Oct 2026. HOLD,
@@ -179,7 +167,7 @@ open first.
   Equity research terminal with DCF and reverse-DCF valuation, a five-pillar
   composite rating, eight risk metrics, and NLP scoring of management commentary.
 
-## Working papers and quant studies
+## Policy and quant
 
 - [Regulating the Retail Options Boom](https://portfolio-five-rouge-90.vercel.app/research/regulating-retail-options-boom):
   SSRN working paper (July 2026), with Shreshtha Rawat. Difference-in-differences
@@ -203,9 +191,22 @@ open first.
   (69.2%) and administrative distance (57.7%) outranked lack of information
   (30.8%). SSRN: https://papers.ssrn.com/abstract=7239538
 
+- [Maha Navonmesh: Wiring Maharashtra's Innovation Money](https://portfolio-five-rouge-90.vercel.app/research/maha-navonmesh-tgc-2026):
+  53-page independent entry to The Governance Challenge 2026 (an 18-page deck
+  and a 34-page evidence annexure), 21 November 2026. Maharashtra earmarks about
+  Rs 2,920 Cr a year for innovation, 234 times the Rs 12.5 Cr cap on today's
+  Startup Week pilot orders. Proposes one pipeline with six levers at Rs 1,125
+  Cr a year, 52% of the 0.5% earmark, with no new agency or tax, yielding 207
+  scale orders from 690 field pilots by 1 May 2035. The annexure adds a legal
+  route for Pilot to Purchase, staffing for about 335 live contracts, returns
+  kept in four separate ledgers and a fact check log. Model inputs are labelled
+  assumptions. Not commissioned, reviewed or endorsed by Samagra or the
+  Government of Maharashtra.
+
 - [ENSO Macro Risk Desk](https://portfolio-five-rouge-90.vercel.app/projects/enso-macro-risk-desk):
   Commodity risk desk built on the El Nino-Southern Oscillation, with Granger and
   CCM causal testing of every headline ENSO-to-commodity trade.
+
 - [Signals Before Storms](https://portfolio-five-rouge-90.vercel.app/projects/signals-before-storms):
   HMM regime overlay for tactical asset allocation, graded on 1,814 out-of-sample
   days across India and the US. Published as a negative result with a diagnosis:

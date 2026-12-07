@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description:
-    "Anklesh Rawat is a strategy and investment research analyst (MBA, IIM Bodh Gaya), open to roles in strategy, consulting and investment research. Strategy cases on aviation, payments and data centres, equity initiations on Bharti Airtel and NephroPlus, and two SSRN working papers.",
+    "Anklesh Rawat is a strategy and investment research analyst (MBA, IIM Bodh Gaya), open to roles in strategy, consulting and investment research. Strategy cases on aviation, pharma and consumer pricing, equity initiations on Bharti Airtel and NephroPlus, and two SSRN working papers.",
   keywords: [site.name, "IIM Bodh Gaya", ...knowsAbout],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
