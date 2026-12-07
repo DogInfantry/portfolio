@@ -22,7 +22,9 @@ Site: https://portfolio-five-rouge-90.vercel.app
   industry and value chain economics (India FS Pulse, Ground Truth, Sun
   Pharma network review, PB Fintech commission caps);
   competitive benchmarking (IndusInd Protect, Ground Truth, Britannia pricing
-  round); business case development (Cipla diagnostics case, Maha Navonmesh);
+  round, Vyapar Money Trail); business case development (Cipla diagnostics
+  case, Maha Navonmesh, Vyapar Money Trail); product discovery and experiment
+  design (Vyapar Money Trail);
   go-to-market strategy (IndusInd Protect); pricing strategy and price pack
   architecture (Britannia pricing round); hypothesis-driven problem solving (India's Wide-Body
   Window, PB Fintech commission caps, Signals Before Storms); regulatory
@@ -59,6 +61,18 @@ open first.
   remaining treaty room would absorb about 4% of the order book. Computed from
   DGCA, Eurostat, IATA and World Bank data; the opposite recommendation was
   overturned mid-case and documented in a pivot log.
+
+- [Vyapar Money Trail: Fees a Merchant Can See](https://portfolio-five-rouge-90.vercel.app/research/vyapar-money-trail):
+  19-page independent product proposal from public data for HDFC Bank's
+  SmartHub Vyapar merchant app. A dead nil rental PoS bills Rs 705.64 a month
+  and the merchant learns of it from the debit. The proposal adds a device card
+  that asks "Is your PoS down?" and pauses fees when a repair runs past SLA,
+  and a charge view that explains every line as rate x base. Built on 595 low
+  star Play reviews (charges are 3% of SmartHub complaints against 30% at Paytm
+  and 26% at PhonePe), with personas, seven concept screens, 12 business rules,
+  a tracking plan, two sized pilots and a business case that breaks even at
+  20,471 breached outages a year. Inputs are labelled assumptions. Not
+  commissioned or reviewed by HDFC Bank.
 
 - [Sun Pharma: Network and Portfolio Review](https://portfolio-five-rouge-90.vercel.app/research/sun-pharma-network-review):
   24-page independent strategy case from public data. Optimise, not shrink, the

@@ -182,9 +182,10 @@ export const groups: Group[] = [
     key: "strategy",
     title: "Strategy and operations",
     blurb:
-      "Company decisions worked from public data: where to deploy a fleet, how a drug maker resets its US network before a tariff, what an insurance commission cap leaves of a distributor, which biscuit packs take price and which take grams, and whether a new diagnostics business pays back.",
+      "Company decisions worked from public data: where to deploy a fleet, how a drug maker resets its US network before a tariff, what an insurance commission cap leaves of a distributor, which biscuit packs take price and which take grams, whether a new diagnostics business pays back, and how a bank's merchant app should show every fee and stop billing for dead devices.",
     slugs: [
       "india-widebody-window",
+      "vyapar-money-trail",
       "sun-pharma-network-review",
       "pb-fintech-commission-caps",
       "britannia-price-pack-architecture",

@@ -479,6 +479,61 @@ export const research: ResearchDoc[] = [
     ],
   },
   {
+    slug: "vyapar-money-trail",
+    domain: "product",
+    title: "Vyapar Money Trail: Fees a Merchant Can See",
+    subtitle:
+      "Show merchants every rupee that is cut, and stop billing them for devices that are down",
+    kind: "Independent product proposal · public data",
+    pages: 19,
+    sizeMB: "1.0 MB",
+    cover: "/research/covers/vyapar-money-trail.jpg",
+    file: "/research/vyapar-money-trail.pdf",
+    summary:
+      "A product proposal for HDFC Bank's SmartHub Vyapar merchant app, built from public data only: the bank's schedule of charges, NPCI and RBI data, and 595 low star Play reviews. A dead nil rental PoS bills ₹705.64 a month and the merchant learns of it from the debit; the app shows MDR on each payment, but not device fees, device health or progress to rent reversal. The proposal adds a device card that asks \"Is your PoS down?\" and pauses fees when a repair runs late, and a charge view that explains every line, with meters for the ₹1 lakh UPI line and Soundbox rent reversal. App access, 63% of detailed complaints, is treated as a gate to clear first rather than the bet. The deck carries personas, a journey map, a teardown, seven concept screens, 12 business rules, a 10 event tracking plan, two sized pilots and a business case that breaks even at about 20,500 breached outages a year. Personas and model inputs are assumptions until interviews and bank data replace them. Not commissioned or reviewed by HDFC Bank.",
+    metrics: [
+      {
+        value: "₹705.64",
+        label: "a month billed for a dead nil rental PoS, against ₹351.64 for a working one",
+      },
+      {
+        value: "25% to 15%",
+        label: "target exits within 90 days of a breached outage, tested on 500 outages",
+      },
+      {
+        value: "~20,500",
+        label: "breached outages a year to break even, 1 in 95 of 19.4 lakh HDFC PoS",
+      },
+    ],
+    findings: [
+      "Bill nothing for a device that is down, and explain every cut where it lands. The device card asks \"Is your PoS down?\" only while QR still takes payments, pauses the ₹499 + ₹99 fees once a repair runs past SLA, and the charge view shows each line as rate × base with a dispute button",
+      "A dead terminal is billed at the top slab. It sells nothing, so it pays ₹705.64 a month against ₹351.64 for a working PoS at ₹25,000 to 1 lakh: ₹2,117 over a three month outage, and ₹531 to leave",
+      "Charges become a complaint once rent is billed. From 25 Oct to 30 Nov 2026, charges are 3% of SmartHub's low star complaints, against 30% at Paytm and 26% at PhonePe, which bill device rent, 13% at BharatPe and 5% at Google Pay",
+      "App access is the gate, not the bet. Login, crashes and \"invalid app version\" drive 63% of 409 detailed low star reviews, 34 on 6 Nov alone, so the build starts once the crash rate holds under Play's 1.09% line for a quarter",
+      "The case turns on two bank numbers. Each breached outage nets +₹195.40 against ₹40 lakh a year of fixed cost, so break even is 20,471 outages; tickets per outage and fees already reversed move that from 8,000 to 88,000",
+    ],
+    figures: [
+      {
+        kind: "bars",
+        caption:
+          "Share of low star Play reviews about charges, 25 Oct to 30 Nov 2026. Paytm and PhonePe, which bill device rent, draw a quarter to a third of their complaints on charges; SmartHub draws 3%, which makes the moment a new charge line appears the one to design for. Tags are keyword based and overlap.",
+        source: "Finding 3; the deck's page 5, from Google Play reviews pulled 1 Dec 2026",
+        data: [
+          { label: "Paytm, bills rent", value: 30, display: "30%" },
+          { label: "PhonePe, bills rent", value: 26, display: "26%" },
+          { label: "BharatPe", value: 13, display: "13%" },
+          { label: "Google Pay", value: 5, display: "5%" },
+          {
+            label: "SmartHub Vyapar",
+            value: 3,
+            display: "3%",
+            emphasis: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "regulating-retail-options-boom",
     domain: "market-structure",
     title: "Regulating the Retail Options Boom",

@@ -17,6 +17,7 @@ const SUN = p("sun-pharma-network-review", "Sun Pharma network review");
 const PB = p("pb-fintech-commission-caps", "PB Fintech commission caps");
 const BRIT = p("britannia-price-pack-architecture", "Britannia pricing round");
 const CIPLA = p("cipla-point-of-care-diagnostics", "Cipla diagnostics case");
+const VYAPAR = p("vyapar-money-trail", "Vyapar Money Trail");
 const MAHA = p("maha-navonmesh-tgc-2026", "Maha Navonmesh");
 const INDUSIND = p("indusind-protect", "IndusInd Protect");
 const AIRTEL = p("bharti-airtel-initiation", "Bharti Airtel");
@@ -34,8 +35,9 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Market sizing and market entry", proof: [WIDEBODY] },
       { name: "Industry and value chain economics", proof: [FSPULSE, GROUND, SUN, PB] },
-      { name: "Competitive benchmarking", proof: [INDUSIND, GROUND, BRIT] },
-      { name: "Business case development", proof: [CIPLA, MAHA] },
+      { name: "Competitive benchmarking", proof: [INDUSIND, GROUND, BRIT, VYAPAR] },
+      { name: "Business case development", proof: [CIPLA, MAHA, VYAPAR] },
+      { name: "Product discovery and experiment design", proof: [VYAPAR] },
       { name: "Go-to-market strategy", proof: [INDUSIND] },
       { name: "Pricing strategy and price pack architecture", proof: [BRIT] },
       { name: "Hypothesis-driven problem solving", proof: [WIDEBODY, PB, SIGNALS] },
